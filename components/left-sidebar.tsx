@@ -27,18 +27,18 @@ export function LeftSidebar({ isLoading, onGenerate }: LeftSidebarProps) {
                 {/* 1. 주제/대본 입력 */}
                 <div className="space-y-3">
                     <Label htmlFor="topic" className="text-sm font-medium">
-                        1. 주제 및 내용
+                        무엇을 만들까요?
                     </Label>
                     <Textarea
                         id="topic"
-                        placeholder="카드뉴스로 만들 주제나 대본을 입력하세요..."
+                        placeholder="만들고 싶은 카드뉴스 주제나 내용을 자유롭게 입력해주세요. 예) 건강한 아침 루틴 만들기"
                         className="min-h-[150px] resize-none"
                     />
                 </div>
 
                 {/* 2. 생성 설정 */}
                 <div className="space-y-4">
-                    <h3 className="text-sm font-semibold text-blue-500">2. 생성 설정</h3>
+                    <h3 className="text-sm font-semibold text-primary">세부 설정</h3>
 
                     {/* 장면 수 */}
                     <div className="space-y-2">
@@ -114,10 +114,10 @@ export function LeftSidebar({ isLoading, onGenerate }: LeftSidebarProps) {
                     <div className="flex items-center justify-between p-4 border border-border rounded-lg bg-card/50">
                         <div className="space-y-0.5">
                             <Label htmlFor="generation-mode" className="text-sm font-medium">
-                                생성 모드
+                                빠른 생성 모드
                             </Label>
                             <p className="text-xs text-muted-foreground">
-                                순차 생성 / 안정적 생성
+                                품질보다 속도를 우선합니다
                             </p>
                         </div>
                         <Switch id="generation-mode" />
@@ -127,10 +127,10 @@ export function LeftSidebar({ isLoading, onGenerate }: LeftSidebarProps) {
                     <div className="flex items-center justify-between p-4 border border-border rounded-lg bg-card/50">
                         <div className="space-y-0.5">
                             <Label htmlFor="reference-image" className="text-sm font-medium">
-                                참조 이미지
+                                참고 이미지 사용
                             </Label>
                             <p className="text-xs text-muted-foreground">
-                                이미지 업로드 선택
+                                원하는 스타일 이미지를 업로드
                             </p>
                         </div>
                         <Switch id="reference-image" />
@@ -153,7 +153,7 @@ export function LeftSidebar({ isLoading, onGenerate }: LeftSidebarProps) {
                     ) : (
                         <>
                             <Sparkles className="w-4 h-4 mr-2" />
-                            장면 생성하기
+                            카드뉴스 만들기
                         </>
                     )}
                 </Button>

@@ -6,25 +6,18 @@ export function Header() {
             {/* Logo */}
             <div className="flex items-center gap-2">
                 <Sparkles className="w-6 h-6 text-primary" />
-                <span className="text-xl font-semibold">AI Card Maker</span>
+                <span className="text-xl font-semibold">AI 카드뉴스 메이커</span>
             </div>
 
-            {/* Model Selector - Placeholder */}
-            <div className="flex-1 max-w-xs mx- flex justify-center">
-                <div className="px-4 py-2 border border-border rounded-md bg-card text-sm">
-                    모델 선택
+            {/* Center Info */}
+            <div className="flex-1 flex justify-center">
+                <div className="text-sm text-muted-foreground">
+                    AI로 간편하게 카드뉴스 제작
                 </div>
             </div>
 
-            {/* Right Buttons - Placeholder */}
-            <div className="flex items-center gap-2">
-                <button className="px-4 py-2 border border-border rounded-md bg-card text-sm hover:bg-accent transition-colors">
-                    버튼 1
-                </button>
-                <button className="px-4 py-2 border border-border rounded-md bg-card text-sm hover:bg-accent transition-colors">
-                    버튼 2
-                </button>
-            </div>
+            {/* Right Side - Empty for cleaner look */}
+            <div className="w-[200px]"></div>
         </header>
     );
 }

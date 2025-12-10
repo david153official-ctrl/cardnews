@@ -7,10 +7,10 @@ interface CanvasProps {
 export function Canvas({ hasCards }: CanvasProps) {
     // 더미 카드 데이터
     const dummyCards = [
-        { id: 1, text: "카드뉴스 장면 1\n인공지능으로 생성된 콘텐츠" },
-        { id: 2, text: "카드뉴스 장면 2\n자동으로 생성된 디자인" },
-        { id: 3, text: "카드뉴스 장면 3\n맞춤형 아트 스타일 적용" },
-        { id: 4, text: "카드뉴스 장면 4\n완성된 결과물 미리보기" },
+        { id: 1, text: "건강한 아침 루틴\n하루를 시작하는 방법" },
+        { id: 2, text: "아침 7시 기상\n물 한잔으로 몸을 깨우기" },
+        { id: 3, text: "스트레칭 10분\n근육을 풀어주는 시간" },
+        { id: 4, text: "영양 가득 아침식사\n하루 에너지 충전" },
     ];
 
     return (
@@ -38,13 +38,13 @@ export function Canvas({ hasCards }: CanvasProps) {
                             className="text-xl font-medium"
                             style={{ color: '#71717a' }}
                         >
-                            생성된 카드뉴스가 없습니다
+                            아직 만들어진 카드뉴스가 없어요
                         </h2>
                         <p
                             className="text-sm"
                             style={{ color: '#52525b' }}
                         >
-                            좌측 패널에서 콘텐츠를 입력하고 생성 버튼을 눌러주세요
+                            왼쪽에서 주제를 입력하고 만들기 버튼을 눌러보세요
                         </p>
                     </div>
                 </div>
