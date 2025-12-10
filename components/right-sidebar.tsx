@@ -1,33 +1,49 @@
 import {
-    Square,
-    Circle,
-    Triangle,
-    Type,
-    Image,
-    Download
+    Save,
+    Download,
+    MousePointer
 } from 'lucide-react';
 
 export function RightSidebar() {
-    const tools = [
-        { icon: Square, label: '사각형' },
-        { icon: Circle, label: '원형' },
-        { icon: Triangle, label: '삼각형' },
-        { icon: Type, label: '텍스트' },
-        { icon: Image, label: '이미지' },
-        { icon: Download, label: '다운로드' },
-    ];
-
     return (
-        <aside className="w-[60px] border-r border-border flex flex-col items-center py-6 gap-4">
-            {tools.map((tool, index) => (
+        <aside
+            className="w-[60px] flex flex-col items-center py-6"
+            style={{ borderColor: '#27272a' }}
+        >
+            {/* 상단 아이콘들 */}
+            <div className="flex flex-col gap-3">
+                {/* 저장 버튼 */}
                 <button
-                    key={index}
-                    className="w-10 h-10 flex items-center justify-center rounded-lg border border-border hover:bg-accent transition-colors group"
-                    title={tool.label}
+                    className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-accent transition-colors"
+                    style={{ borderColor: '#27272a' }}
+                    title="저장"
                 >
-                    <tool.icon className="w-5 h-5" />
+                    <Save className="w-5 h-5" style={{ color: '#71717a' }} />
                 </button>
-            ))}
+
+                {/* 다운로드 버튼 */}
+                <button
+                    className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-accent transition-colors"
+                    style={{ borderColor: '#27272a' }}
+                    title="다운로드"
+                >
+                    <Download className="w-5 h-5" style={{ color: '#71717a' }} />
+                </button>
+            </div>
+
+            {/* 하단 마우스 커서 아이콘과 툴팁 */}
+            <div className="mt-auto flex flex-col items-center gap-3">
+                <MousePointer
+                    className="w-6 h-6"
+                    style={{ color: '#52525b' }}
+                />
+                <div
+                    className="text-[10px] text-center px-1 leading-tight"
+                    style={{ color: '#52525b' }}
+                >
+                    다운로드할<br />장면을<br />선택해주세요
+                </div>
+            </div>
         </aside>
     );
 }

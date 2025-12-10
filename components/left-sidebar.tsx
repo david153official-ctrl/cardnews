@@ -1,6 +1,11 @@
 'use client';
 
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Loader2 } from 'lucide-react';
+
+interface LeftSidebarProps {
+    isLoading: boolean;
+    onGenerate: () => void;
+}
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,7 +19,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 
-export function LeftSidebar() {
+export function LeftSidebar({ isLoading, onGenerate }: LeftSidebarProps) {
     return (
         <aside className="w-[360px] border-r border-border flex flex-col h-full">
             {/* 스크롤 가능한 영역 */}
@@ -135,9 +140,22 @@ export function LeftSidebar() {
 
             {/* 하단 고정 버튼 */}
             <div className="p-6 border-t border-border bg-background">
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-white font-semibold">
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    장면 생성하기
+                <Button
+                    onClick={onGenerate}
+                    disabled={isLoading}
+                    className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-white font-semibold disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                    {isLoading ? (
+                        <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            생성 중...
+                        </>
+                    ) : (
+                        <>
+                            <Sparkles className="w-4 h-4 mr-2" />
+                            장면 생성하기
+                        </>
+                    )}
                 </Button>
             </div>
         </aside>
